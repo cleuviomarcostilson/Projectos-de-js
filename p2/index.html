@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background-color: lightblue;
+
+        }
+
+        header {
+            /* border: 2px solid yellow; */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            line-height: 20px;
+            margin-bottom: 20px;
+        }
+
+        main {
+            /* border: 2px solid forestgreen; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60%;
+            margin: auto;
+        }
+
+        article {
+            border: 2px solid red;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        footer {
+            color: white;
+            margin: auto;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        img {
+            display: block;
+            margin: auto;
+            border: 5px solid red;
+            /* width: 100%; */
+            object-fit: cover;
+            border-radius: 10px;
+            height: 350px;
+            aspect-ratio: 1/1;
+        }
+
+        div#res {
+            font-weight: 500;
+            font-size: 1.2em;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        div#form {
+            display: flex;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        @media screen and (max-width: 768px) {
+            main {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Verificador de Idade</h1>
+    </header>
+    <main>
+        <article>
+            <div id="form">
+                <p>
+                    <label for="txtano"><strong>Ano de nascimento: </strong></label>
+                    <input type="number" name="txtano" id="nas">
+                </p>
+                <p>
+                    <strong>Sexo</strong>
+
+                    <input type="radio" name="sex" id="mas">
+                    <label for="mas">Masculino</label>
+
+                    <input type="radio" name="sex" id="fem">
+                    <label for="fem">Femenino</label>
+
+                    <input type="button" value="Verificar" id="ver" onclick="verificar()">
+
+
+                </p>
+            </div>
+
+            <div id="res">
+                <p>Preencha os dados para achar um resultado</p>
+
+            </div>
+        </article>
+    </main>
+    <footer>
+        &copy;Justino Catombela
+    </footer>
+
+    <script>
+        // var a = window.document.getElementById('ver')
+        // a.addEventListener('click', verificar)
+
+        function verificar() {
+
+            var agora = new Date()
+            var ano = agora.getFullYear()
+            var nas = window.document.getElementById('nas')
+            var r = window.document.getElementById('res')
+
+            if (nas.value > ano || Number(nas.value.length == 0) || nas.value < 1950) {
+                alert('[ERRO] dados invalidos preencha novamente')
+            }
+            else {
+                var sex = window.document.getElementsByName('sex')
+                var idade = ano - Number(nas.value)
+                var genero = ''
+                var img = document.createElement('img') //Novo
+                img.setAttribute('id', 'foto') //Novo
+
+
+                if (sex[0].checked) { //Novo
+                    genero = 'Homem'
+
+                    if (idade > 0 && idade < 10) {
+                        //Criança
+                        img.setAttribute('src', 'IMGs/DSC_0255.JPG') //Novo
+                    }
+                    else if (idade < 21) {
+                        //Jovem
+                        img.setAttribute('src', 'IMGs/JovemHomem.png')
+                    }
+                    else if (idade < 50) {
+                        img.setAttribute('src', 'IMGs/AdultoHomem.JPG')
+                    }
+                    else {
+                        img.setAttribute('src', 'IMGs/IdosoHomem.JPG')
+                    }
+                }
+
+
+                else if (sex[1].checked) {
+                    genero = 'Mulher'
+
+                    if (idade > 0 && idade < 10) {
+                        img.setAttribute('src', 'IMGs/criançamulher.jpg')
+
+                    }
+                    else if (idade < 21) {
+                        //Jovem
+                        img.setAttribute('src', 'IMGs/JovemMulher.jpg')
+                    }
+                    else if (idade < 50) {
+                        //Mulher
+                        img.setAttribute('src', 'IMGs/AdultaMulher.jpg')
+                    }
+                    else {
+                        //Idoso
+                        img.setAttribute('src', 'IMGs/IdosaMulher.png')
+                    }
+                }
+            }
+
+            r.innerHTML = `Detectamos Um ${genero} com ${idade} anos`
+            r.append(img) //Novo
+
+        }
+    </script>
+</body>
+
+</html>

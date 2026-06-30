@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de números</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+        }
+
+        header {
+            /* border: 2px solid yellow; */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            line-height: 20px;
+            margin-bottom: 20px;
+        }
+
+        main {
+            /* border: 2px solid forestgreen; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60%;
+            margin: auto;
+        }
+
+        .box {
+            border: 2px solid red;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        footer {
+            color: white;
+            margin: auto;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        div#msg {
+            font-weight: 500;
+            font-size: 1.3em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        @media screen and (max-width: 768px) {
+            main {
+                width: 80%;
+            }
+        }
+        select{
+            width: 150px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Analisador de números</h1>
+    </header>
+    <main>
+        <article class="box">
+            <div id="msg">
+                <label for="numero">Número: </label>
+                <input type="number" name="numero" id="numero" placeholder="Digite um numero" required min="1" max="100">
+                <input type="button" value="Adicionar" onclick="add()">
+                <input type="button" value="Finalizar" onclick="fim()">
+            </div>
+
+            <select name="sel" id="sel" size="10"></select>
+
+            <div id="res">
+                
+            </div>
+        </article>
+    </main>
+    <footer>
+        &copy;Justino Catombela
+    </footer>
+
+    <script>
+        let numero = window.document.querySelector('input#numero')
+        let lista = window.document.getElementById('sel')
+        let res = window.document.getElementById('res')
+        let valores = []
+
+        function isnumero(n){
+            if(Number(n) >= 1 && Number(n) <= 100){
+                return true
+            }
+            else{
+                return false
+            }
+
+        }
+        
+        function inlista(n, l){
+            if (l.indexOf(Number(n)) != -1){
+                return true
+            }
+            else{
+                return false
+            }
+        }
+
+        function add(){
+            if(isnumero(numero.value) && !inlista(numero.value , valores)){
+                valores.push(Number(numero.value))
+                let item = window.document.createElement('option')
+                item.text = `O valor ${numero.value} foi adicionado`
+                lista.appendChild(item)
+            }
+            else{
+                alert('[ERRO] Valor inválido ou já existente!')
+            }
+            numero.value = ''
+            numero.focus()
+            res.innerHTML = ''
+        }
+
+        function fim(){
+            if(valores.length == 0){
+                alert('[ERRO] Adicione valores à lista')
+            }
+            else{
+                res.innerHTML = ''
+                let total = valores.length
+                let maior = valores[0]
+                let menor = valores[0]
+                let soma = 0;
+                let media = 0;
+                for(let pos in valores){
+                    soma += valores[pos]
+                    if(valores[pos] > maior){
+                        maior = valores[pos]
+                    }
+                    else if(valores[pos] < menor){
+                        menor = valores[pos]
+                    }
+                }
+                media = soma / total
+
+                res.innerHTML += `<p>Ao todo temos ${total} números.</p>`
+                res.innerHTML += `<p>O maior número é ${maior} e o menor é ${menor}.</p>`
+                res.innerHTML += `<p>A soma de todos números é ${soma}.</p>`
+                res.innerHTML += `<p>A média é ${media}.</p>`
+            }
+        }
+        
+
+    </script>
+</body>
+
+</html>

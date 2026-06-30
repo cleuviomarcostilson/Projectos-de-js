@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criador de Imagens</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background-color: lightskyblue;
+
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+        }
+
+        form {
+            width: 600px;
+            min-height: 150px;
+            margin: auto;
+            display: flex;
+            flex-flow: row wrap;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            background-color: whitesmoke;
+            border-radius: 10px;
+            box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.524);
+        }
+
+        main {
+
+            display: flex;
+            flex-flow: column nowrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        img {
+
+            display: block;
+            margin: auto;
+            border: 5px solid red;
+            /* width: 100%; */
+            /* object-fit: contain; */
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            height: 400px;
+            aspect-ratio: 1/1;
+            background-position: center top;
+        }
+    </style>
+</head>
+
+<body>
+    <main id="content">
+        <h1>Criaçao de imagens</h1>
+        <form action="" method="post">
+            <div>
+                <label for="idade">Digite a idade: </label>
+                <input type="number" name="ida" id="ida">
+            </div>
+
+            <select name="ra" id="ra">
+                <option value="Negro" name="rac">Negro</option>
+                <option value="Branco" name="rac">Branco</option>
+                <option value="Asiatico" name="rac">Asiatico</option>
+            </select>
+            <input type="button" value="Verificar" onclick="ver()">
+            <div id="res">
+                <h3>Preenche os campos para ver formularios</h3>
+            </div>
+        </form>
+
+    </main>
+
+    <script>
+        var idade = window.document.getElementById('ida')
+        var corpo = window.document.getElementById('content')
+        var r = window.document.getElementById('res')
+
+        function ver() {
+            if (idade.value.length == 0) {
+                window.alert('[ERRO] Preencha correctamente os formularios')
+            }
+            else {
+                var raca = window.document.getElementsByName('rac')
+                var img = window.document.createElement('img')
+                var cor = ''
+                var erro = window.document.createElement('strong')
+                erro = 'Imagm indisponivel no omento tente oura raça'
+                img.setAttribute('id', 'foto')
+
+                //Negro
+                if (raca[0].selected) {
+                    cor = 'Negro'
+
+                    if (idade >= 0 || idade.value <= 10) {
+                        //Criança
+                        img.setAttribute('src', 'imagens/IMG_20170506_195424.jpg')
+                    }
+                    else if (idade.value <= 24) {
+                        img.setAttribute('src', 'imagens/JovemNegro.png')
+                    }
+                    else if (idade.value > 24 && idade.value <= 50) {
+                        //ADULTO
+                        img.setAttribute('src', 'imagens/AdultoNegro.JPG')
+                    }
+                    else {
+                        //Idoso
+                        img.setAttribute('src', 'imagens/IdosoNegro.JPG')
+                    }
+
+
+                }
+
+                //Branco
+
+                if (raca[1].selected) {
+                    cor = 'Branco'
+
+                    if (idade.value <= 10) {
+                        //Criança
+                        img.setAttribute('src', 'imagens/CriançaBranca.jpg')
+                    }
+                    else if (idade.value <= 24) {
+                        //Jovem
+                        img.setAttribute('src', 'imagens/JovemBranco.png')
+                    }
+                    else if (idade.value > 24 && idade.value <= 50) {
+                        //ADULTO
+                        img.setAttribute('src', 'imagens/AdultoBranco.png')
+                    }
+                    else {
+                        //Idoso
+                        img.setAttribute('src', 'imagens/IdosoBranco.png')
+                    }
+
+
+                }
+
+                // Asiatico
+
+                // if (raca[2].selected) {
+                //     cor = 'Asiatico'
+
+                //     if (idade.value <= 10) {
+                //         //Criança
+
+                //     }
+                //     else if (idade.value <= 24) {
+                //         //Jovem
+                //     }
+                //     else if (idade.value > 24 && idade.value <= 50) {
+                //         //ADULTO
+                //     }
+                //     else {
+                //         //Idoso
+                //     }
+
+
+                // }
+            }
+
+            r.innerHTML = `<h3> Detetamos um homem ${cor} de ${idade.value} anos</h3>`
+            r.appendChild(img)
+
+
+
+        }
+
+    </script>
+</body>
+
+</html>

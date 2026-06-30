@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+        }
+
+        header {
+            /* border: 2px solid yellow; */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            line-height: 20px;
+            margin-bottom: 20px;
+        }
+
+        main {
+            /* border: 2px solid forestgreen; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60%;
+            margin: auto;
+        }
+
+        .box {
+            border: 2px solid red;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        footer {
+            color: white;
+            margin: auto;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        img {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        div#msg {
+            font-weight: 500;
+            font-size: 1.3em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        @media screen and (max-width: 768px) {
+            main{
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body id="corpo" onload="carregar()">
+    <header>
+        <h1>Hora do dia</h1>
+    </header>
+    <main>
+        <article class="box">
+            <div id="msg"></div>
+
+            <div id="foto">
+                <img src="Imagens/1400520.jpg" alt="Imagem" id="imagem">
+            </div>
+        </article>
+    </main>
+    <footer>
+        &copy;Justino Catombela
+    </footer>
+
+    <script>
+        function carregar() {
+
+            var agora = new Date()
+            var hora = agora.getHours()
+            var min = agora.getMinutes()
+
+
+            var p1 = window.document.getElementById('msg')
+            var img = window.document.getElementById('imagem')
+
+            if (hora > 11 && hora < 18) {
+                p1.innerHTML = `Boa Tarde são ${hora} horas e ${min} minutos`
+                window.document.body.style.background = 'bisque'
+                img.src = 'Imagens/1360138.png'
+            }
+            if (hora < 12 && hora > 0) {
+                p1.innerHTML = 'Bom Dia são ' + hora + ' horas' + ' e ' + min + ' minutos'
+                window.document.body.style.background = 'lightblue'
+
+                img.src = 'Imagens/1400520.jpg'
+            }
+            else if (hora >= 18) {
+                p1.innerHTML = 'Boa Noite são ' + hora + ' horas' + ' e ' + min + ' minutos'
+                corpo.style.background = 'darkblue'
+                img.src = 'Imagens/Imagem WhatsApp 2025-06-09 às 10.33.08_0b30983c.jpg'
+            }
+        }
+
+    </script>
+</body>
+
+</html>

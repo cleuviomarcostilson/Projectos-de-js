@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+
+        }
+
+        header {
+            /* border: 2px solid yellow; */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            line-height: 20px;
+            margin-bottom: 20px;
+        }
+
+        main {
+            /* border: 2px solid forestgreen; */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60%;
+            margin: auto;
+        }
+
+        .box {
+            border: 2px solid red;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        footer {
+            color: white;
+            margin: auto;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        div#msg {
+            font-weight: 500;
+            font-size: 1.3em;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        @media screen and (max-width: 768px) {
+            main {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Hora do dia</h1>
+    </header>
+    <main>
+        <article class="box">
+            <div id="msg">
+                <p>
+                    <label for="numero">Número: </label>
+                    <input type="number" name="numero" id="numero" placeholder="Digite um numero" required>
+                </p>
+
+                <p>
+                    <label for="passo">Passo: </label>
+                    <input type="number" name="passo" id="passo">
+                </p>
+
+                <p>
+                    <label for="fim">Fim</label>
+                    <input type="number" name="fim" id="fim">
+                </p>
+
+                <input type="button" value="Fazer Calculo" onclick="calcular()">
+            </div>
+
+            <div id="res">
+
+            </div>
+        </article>
+    </main>
+    <footer>
+        &copy;Justino Catombela
+    </footer>
+
+    <script>
+
+        // var calc = window.document.querySelector('input')[3]
+
+        function calcular() {
+            let n = window.document.getElementById('numero')
+            let p = window.document.getElementById('passo')
+            let f = window.document.getElementById('fim')
+            let r = window.document.getElementById('res')
+
+            if (n.value.length == 0 || f.value.length == 0 || p.value.length == 0) {
+                // window.alert('[ERRO] Preenche correctamente os campos')
+                r.innerHTML = `<h2>Impossivel contar</h2>`
+            }
+
+            else {
+                if (p.value.length == 0 || p.value == 0) {
+
+                    p.value = 1
+                }
+
+                let nn = Number(n.value)
+                let pn = Number(p.value)
+                let fn = Number(f.value)
+                r.innerHTML = `<h2>Contando de...</h2>`
+
+                /*do {
+                     r.innerHTML += `<p> ${nn + pn} 👉`
+                     nn = nn + pn
+                 }
+                 while (nn <= fn)
+                 for (let c = nn; c <= fn; c += pn) {
+                     r.innerHTML += `<p style="display: "> ${c} </p>`
+                 }*/
+
+                //Contagem crescente
+                if (nn < fn) {
+                    while (nn <= fn) {
+                        r.innerHTML += `<p style="display: inline; padding:5px;"> ${nn} \u{1F449} </p>`
+                        nn += pn
+                    }
+                }
+
+                //Contagem Regressiva
+                else if (nn > fn) {
+                    while (nn > fn) {
+                        r.innerHTML += `<p style="display: inline; padding:5px;"> ${nn} \u{1F449} </p>`
+                        nn -= pn
+                    }
+                }
+
+                r.innerHTML += `\u{1F3c1}`
+            }
+
+
+        }
+
+    </script>
+</body>
+
+</html>
